@@ -29,6 +29,20 @@ A Windows-focused Python desktop and command-line utility for examining thumbnai
 - Four result tabs: **Summary & Anomalies**, **Extracted Photos**, **CFBF, Binary & Sectors**, and **AI Upload Package & Prompts**.
 - The AI tab previews the compact dataset and token estimate, opens generated reports and the AI package, and provides one-click copy buttons for the PDF and image-upscale prompts.
 
+## Screenshots
+
+### Summary and anomaly findings
+
+![Summary and anomaly findings in the desktop app](docs/screenshots/summary-and-anomalies.png)
+
+### Binary and forensic report details
+
+![CFBF, binary, and sector analysis in the desktop app](docs/screenshots/binary-analysis-report.png)
+
+### AI upload package and report prompts
+
+![AI dataset, report prompts, and package controls in the desktop app](docs/screenshots/ai-upload-package.png)
+
 ### Generated output
 
 Each analysis creates an output directory containing:
@@ -50,6 +64,14 @@ Each analysis creates an output directory containing:
 ```
 
 The combined HTML includes master AI instructions, the compact forensic dataset, and extracted PNGs embedded as base64 with identifying metadata. It can be opened directly from the desktop app or uploaded as one file where the AI service supports HTML uploads. The separate prompt and data files remain available for services that require individual uploads.
+
+### Create a detailed AI-assisted report
+
+1. Run the analysis in the app and open the generated `ai_package` folder.
+2. Upload **`ai_combined_bundle.html`** to an AI assistant that accepts HTML file uploads. The bundle already contains the forensic instructions, dataset, and embedded extracted images, so you do not need to upload those separately.
+3. Ask the assistant to follow the included instructions and produce a complete, detailed forensic report as a downloadable PDF.
+
+The app prepares the self-contained bundle; the AI assistant creates the detailed report. Review AI-written conclusions against the original evidence. If your AI service cannot accept HTML files, upload `ai_forensic_data.txt` and `ai_upscale_grid.png` and use `AI_PROMPT_PDF_REPORT.txt` instead.
 
 The dataset size and image count depend on the input. Any example counts or token estimates are not guaranteed for other files.
 
@@ -77,7 +99,7 @@ If PowerShell blocks virtual-environment activation, use `py -3 -m pip install -
 Launch with the included Windows batch file:
 
 ```powershell
-\.\run_app.bat
+.\run_app.bat
 ```
 
 Or launch directly:
